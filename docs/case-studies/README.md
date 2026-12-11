@@ -7,7 +7,7 @@
 1. [Spring Guides 사례: gs-rest-service PR #175](./gs-rest-service-175.md) - 머지
 2. [Apache Iceberg 사례: PR #15309](./apache-iceberg-15309.md) - 머지
 3. [Spring Boot 사례: PR #49582](./spring-boot-49582.md) - 머지
-4. [Spring Data Redis 사례: PR #3361](./spring-data-redis-3361.md) - 리뷰 대기
+4. [Spring Data Redis 사례: PR #3361](./spring-data-redis-3361.md) - 종료 (maintainer가 같은 방향으로 직접 반영)
 
 각 문서에는 아래 내용을 공통으로 담았습니다.
 
@@ -18,4 +18,4 @@
 
 ---
 
-_마지막 업데이트: 2026-05-18_
+_마지막 업데이트: 2026-12-11_

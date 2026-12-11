@@ -1,7 +1,7 @@
 # Spring Data Redis 사례: PR #3361
 
 > 주제: `spring-projects/spring-data-redis#3361`
-> 상태: ⏳ 리뷰 대기
+> 상태: ⚪ 종료 — maintainer가 같은 방향을 더 넓은 범위로 직접 반영
 
 ---
 
@@ -94,9 +94,21 @@ Spring Data Redis 전체 빌드 대신 converter 변경 범위에 맞는 targete
 
 변경 범위가 Redis 서버 연동이 아니라 문자열을 `Properties`로 변환하는 converter에 한정되어 있었기 때문입니다. 그래서 전체 integration test보다 관련 단위 테스트인 `ConvertersUnitTests`가 변경 리스크를 직접 검증한다고 판단했습니다.
 
-### 리뷰에서 다른 방향이 제시되면 어떻게 대응하겠나요?
+### PR이 머지되지 않았는데 왜 대표 사례로 설명하나요?
 
-maintainer가 deprecate 대신 삭제나 다른 API 정리를 원하면 그 방향으로 축소 수정할 수 있습니다. 다만 현재 PR은 기존 사용자 호환성을 보존하는 쪽으로 열어 두었기 때문에, 리뷰어가 선택할 수 있는 변경 폭을 남긴 상태입니다.
+maintainer가 최종적으로 선택한 방향이 제가 제안한 "삭제 대신 deprecate 후 위임"과 같았기 때문입니다. 동시에 범위를 한 클래스로만 잡아 maintainer가 직접 넓혀 반영했다는 점에서, 같은 패턴의 다른 대상을 먼저 찾아야 한다는 교훈도 함께 설명할 수 있습니다.
+
+---
+
+## 결과
+
+PR은 머지되지 않고 종료되었습니다.
+
+maintainer는 커밋 `cc0054f`("Deprecate duplicate converters.")로 이슈 `#3020`을 직접 닫았습니다. 제가 제안한 `StringToPropertiesConverter` 하나만이 아니라, `Converters`에 같은 기능이 있는 `…Converter` 클래스 전체를 deprecate하는 범위였습니다.
+
+- 채택된 것: 바로 삭제하지 않고 deprecated로 남기는 호환성 판단
+- 놓친 것: 같은 패턴의 다른 converter까지 범위를 넓힐지 PR 단계에서 확인하지 않았음
+- 이후 기준: maintainer가 방향을 허용한 이슈라도, 같은 패턴이 반복되는 다른 대상이 있는지 찾아 PR 본문에서 범위를 먼저 묻습니다.
 
 ---
 
@@ -117,4 +129,4 @@ maintainer가 deprecate 대신 삭제나 다른 API 정리를 원하면 그 방�
 
 ---
 
-_마지막 업데이트: 2026-05-18_
+_마지막 업데이트: 2026-12-11_

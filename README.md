@@ -11,7 +11,7 @@ Java 생태계 오픈소스에 이슈를 읽고, 변경 범위를 정한 뒤, �
 | 주요 생태계 | Spring Boot, Spring Guides, Apache Iceberg, Spring Data Redis |
 | 대표 결과 | upstream merge 3건 |
 | 대표 코드 기여 | Spring Boot `FailureAnalyzer`와 모듈 전용 테스트 추가 |
-| 대표 유지보수 기여 | Spring Data Redis public API 호환성을 고려한 converter 리팩터링 PR |
+| 대표 유지보수 기여 | Spring Data Redis public API 호환성을 고려한 converter 리팩터링 제안 (maintainer가 같은 방향으로 반영) |
 | 작업 기준 | 문제 정의 → 저장소 구조 확인 → 최소 변경 → targeted test·문서 검증 |
 
 ## 대표 기여
@@ -47,11 +47,13 @@ Spring Initializr 링크의 `packageName`과 생성되는 가이드 코드 경�
 - [PR #175](https://github.com/spring-guides/gs-rest-service/pull/175)
 - [상세 사례](docs/case-studies/gs-rest-service-175.md)
 
-## 리뷰 대기 중인 대표 사례
+## 방향이 채택된 사례
 
 ### Spring Data Redis `#3361` — public converter 호환성 리팩터링
 
 중복된 converter 구현을 정리하되, 외부에서 참조할 수 있는 public API를 바로 삭제하지 않는 방향으로 제안한 PR입니다.
+
+PR 자체는 머지되지 않았고, maintainer가 같은 deprecate 방향을 중복 converter 전체로 넓혀 직접 반영하면서 이슈를 종료했습니다.
 
 - 기존 converter를 deprecated 처리해 호환성을 보존했습니다.
 - 내부 구현은 공통 메서드로 위임해 중복을 줄였습니다.
@@ -99,4 +101,4 @@ AI 도구는 이슈 후보 탐색, 관련 코드 위치 파악, 반복적인 구
 
 ---
 
-_마지막 업데이트: 2026-08-17_
+_마지막 업데이트: 2026-12-11_

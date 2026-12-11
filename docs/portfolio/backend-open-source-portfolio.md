@@ -12,7 +12,7 @@ Java 생태계에서 문제를 정확히 정의하고, 변경 범위를 줄이�
 
 ## 현재 지표
 
-**기준일**: 2026-08-17
+**기준일**: 2026-12-11
 
 | 항목 | 내용 |
 | ---- | ---- |
@@ -44,7 +44,7 @@ Spring Boot `#49582`에서는 `MailSender` bean 부재라는 증상만 보지 �
 
 ### 3. 호환성을 고려해서 리팩터링합니다
 
-Spring Data Redis `#3361`에서는 기존 converter를 제거하지 않고 deprecated 처리한 뒤 내부 구현만 `Converters.toProperties(...)`로 위임했습니다. 공개 API를 다룰 때 바로 삭제하지 않는 판단을 배웠습니다.
+Spring Data Redis `#3361`에서는 기존 converter를 제거하지 않고 deprecated 처리한 뒤 내부 구현만 `Converters.toProperties(...)`로 위임했습니다. PR은 머지되지 않았지만, maintainer가 같은 deprecate 방향을 중복 converter 전체로 넓혀 직접 반영했습니다.
 
 ### 4. 실패한 PR도 운영 기준으로 바꿉니다
 
@@ -65,9 +65,12 @@ Spring Data Redis `#3361`에서는 기존 converter를 제거하지 않고 depre
 
 리뷰 대기 PR은 모두 같은 우선순위로 보지 않습니다. maintainer 반응 가능성, triage 상태, 프로젝트 활동성을 기준으로 시간을 더 쓸 PR과 기다리기만 할 PR을 나눕니다.
 
-| 분류 | PR | 운영 방식 | 이유 |
-| ---- | -- | --------- | ---- |
-| 일반 대기 | [spring-data-redis#3361](https://github.com/spring-projects/spring-data-redis/pull/3361) | maintainer 리뷰 대기 | deprecated API 유지와 내부 위임이라는 호환성 판단을 설명할 수 있는 대표 사례입니다. |
+| 분류 | 운영 방식 |
+| ---- | --------- |
+| maintainer가 수정을 요청한 PR | 1주 안에 대응합니다. |
+| triage된 이슈의 무응답 PR | 2주 뒤 follow-up은 1회까지만 합니다. |
+| triage 전에 연 PR | 추가 ping 없이 maintainer 판단만 기다립니다. |
+| 1~2개월 이상 무응답 | 시간 투자를 멈추고 기록만 유지합니다. |
 
 이 운영 방식의 목적은 "열린 PR을 많이 쌓는 것"이 아니라, 어떤 PR에 더 시간을 쓰면 안 되는지도 판단하는 것입니다.
 
@@ -79,4 +82,4 @@ Spring Data Redis `#3361`에서는 기존 converter를 제거하지 않고 depre
 
 ---
 
-_마지막 업데이트: 2026-08-17_
+_마지막 업데이트: 2026-12-11_
