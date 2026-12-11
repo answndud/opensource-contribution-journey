@@ -43,3 +43,6 @@ opencode.json
 02-spring-projects/
 iceberg/
 iceberg-before/
+
+# Agent guide (local-only)
+AGENTS.md
