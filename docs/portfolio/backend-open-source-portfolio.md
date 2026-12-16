@@ -12,13 +12,13 @@ Java 생태계에서 문제를 정확히 정의하고, 변경 범위를 줄이�
 
 ## 현재 지표
 
-**기준일**: 2026-12-11
+**기준일**: 2026-12-16
 
 | 항목 | 내용 |
 | ---- | ---- |
 | 공개 범위 | 대표 머지 기여와 선별 리뷰 대기 사례 |
 | 기록 원칙 | 전체 시도 횟수보다 설명 가능한 대표 사례 중심 |
-| 주요 영역 | Spring Boot auto-configuration, Apache Iceberg 문서 정합성, Spring Guides, Spring Data Redis 호환성 리팩터링 |
+| 주요 영역 | Spring Boot auto-configuration, Debezium MongoDB 커넥터 동시성, Apache Iceberg 문서 정합성, Spring Guides, Spring Data Redis 호환성 리팩터링 |
 
 ---
 
@@ -27,6 +27,7 @@ Java 생태계에서 문제를 정확히 정의하고, 변경 범위를 줄이�
 | 사례 | 상태 | 핵심 역량 | 문서 |
 | ---- | ---- | --------- | ---- |
 | Spring Boot `#49582` | 머지 | auto-configuration 조건 분석, FailureAnalyzer, 모듈 전용 테스트 | [case study](../case-studies/spring-boot-49582.md) |
+| Debezium `#8626` | 머지 | 스레드 종료 원인 분석, ExecutorService 종료 절차 보완, 재현 테스트 | [PR](https://github.com/debezium/debezium/pull/8626) |
 | Apache Iceberg `#15309` | 머지 | 문서 렌더링 정합성, 최소 수정, before/after 증거 | [case study](../case-studies/apache-iceberg-15309.md) |
 | Spring Guides `#175` | 머지 | Initializr 링크 정합성, 문서와 생성 코드 일치 | [case study](../case-studies/gs-rest-service-175.md) |
 
@@ -82,4 +83,4 @@ Spring Data Redis `#3361`에서는 기존 converter를 제거하지 않고 depre
 
 ---
 
-_마지막 업데이트: 2026-12-11_
+_마지막 업데이트: 2026-12-16_

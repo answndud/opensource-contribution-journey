@@ -8,9 +8,9 @@ Java 생태계 오픈소스에 이슈를 읽고, 변경 범위를 정한 뒤, �
 
 | 구분 | 내용 |
 | --- | --- |
-| 주요 생태계 | Spring Boot, Spring Guides, Apache Iceberg, Spring Data Redis |
-| 대표 결과 | upstream merge 3건 |
-| 대표 코드 기여 | Spring Boot `FailureAnalyzer`와 모듈 전용 테스트 추가 |
+| 주요 생태계 | Spring Boot, Debezium, Spring Guides, Apache Iceberg, Spring Data Redis |
+| 대표 결과 | upstream merge 4건 |
+| 대표 코드 기여 | Spring Boot `FailureAnalyzer`와 모듈 전용 테스트 추가, Debezium MongoDB 커넥터 스레드 종료 버그 수정 |
 | 대표 유지보수 기여 | Spring Data Redis public API 호환성을 고려한 converter 리팩터링 제안 (maintainer가 같은 방향으로 반영) |
 | 작업 기준 | 문제 정의 → 저장소 구조 확인 → 최소 변경 → targeted test·문서 검증 |
 
@@ -28,7 +28,19 @@ Java 생태계 오픈소스에 이슈를 읽고, 변경 범위를 정한 뒤, �
 
 **핵심 판단**: 공통 로직을 넓게 변경하기보다, 원인이 특정 auto-configuration 조건에 한정된다는 점에 맞춰 변경 범위를 모듈 내부로 제한했습니다.
 
-### 2. Apache Iceberg `#15309` — Markdown 문서 정합성 수정
+### 2. Debezium `#8626` — MongoDB 커넥터 종료 후 남는 스레드 정리
+
+MongoDB 커넥터를 닫은 뒤에도 change stream을 읽는 fetcher 스레드가 살아남아, 엔진이 완전히 종료되지 않는 문제를 수정했습니다.
+
+- fetcher가 긴 `getMore` 호출에 막혀 있으면 종료 플래그를 확인하지 못한다는 점을 원인으로 좁혔습니다.
+- `close()`가 일정 시간 기다린 뒤에도 끝나지 않으면 `shutdownNow()`로 스레드를 인터럽트하도록 바꿨습니다.
+- 종료 과정에서 발생한 예외는 커넥터 오류로 보고하지 않고 정상 종료로 처리했습니다.
+- 인터럽트 전까지 막히는 mock cursor로 재현 테스트를 작성해, 수정 전 실패와 수정 후 통과를 확인했습니다.
+- [PR #8626](https://github.com/debezium/debezium/pull/8626)
+
+**핵심 판단**: 종료 절차를 새로 설계하지 않고, 기존 `ExecutorService` 종료 흐름(shutdown → 대기 → shutdownNow) 안에서 빠진 단계를 보완했습니다.
+
+### 3. Apache Iceberg `#15309` — Markdown 문서 정합성 수정
 
 `schemas.md`의 표에서 `uuid` 행에 컬럼과 구분 기호가 누락되어 문서 렌더링과 소스 정합성이 깨진 문제를 수정했습니다.
 
@@ -38,7 +50,7 @@ Java 생태계 오픈소스에 이슈를 읽고, 변경 범위를 정한 뒤, �
 - [PR #15309](https://github.com/apache/iceberg/pull/15309)
 - [상세 사례](docs/case-studies/apache-iceberg-15309.md)
 
-### 3. Spring Guides `gs-rest-service#175` — Initializr 링크 수정
+### 4. Spring Guides `gs-rest-service#175` — Initializr 링크 수정
 
 Spring Initializr 링크의 `packageName`과 생성되는 가이드 코드 경로가 일치하지 않는 문제를 수정했습니다.
 
@@ -101,4 +113,4 @@ AI 도구는 이슈 후보 탐색, 관련 코드 위치 파악, 반복적인 구
 
 ---
 
-_마지막 업데이트: 2026-12-11_
+_마지막 업데이트: 2026-12-16_
